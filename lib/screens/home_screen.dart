@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'notification_screen.dart';
 import 'newsfeed_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    NotificationScreen(),
   ];
 
   void _onItemTapped(int index) {
