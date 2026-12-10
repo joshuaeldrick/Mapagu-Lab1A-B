@@ -96,7 +96,7 @@ class _PostCardState extends State<PostCard> {
             ],
             Row(
               children: [
-                Icon(Icons.thumb_up, color: AppColors.facebookBlue, size: 18.r),
+                Icon(Icons.thumb_up, color: AppColors.primary, size: 18.r),
                 SizedBox(width: 4.w),
                 CustomText(text: '${widget.likes}'),
                 const Spacer(),
@@ -120,9 +120,7 @@ class _PostCardState extends State<PostCard> {
                         ? Icons.thumb_up
                         : Icons.thumb_up_outlined,
                     label: 'Like',
-                    color: widget.isLiked
-                        ? AppColors.facebookBlue
-                        : AppColors.grey,
+                    color: widget.isLiked ? AppColors.accent : AppColors.grey,
                     onTap: widget.onLike,
                   ),
                 ),

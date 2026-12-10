@@ -15,8 +15,16 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
 
+  static const List<String> _titles = [
+    'CampusConnect',
+    'Friends',
+    'Notifications',
+    'Profile',
+  ];
+
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
+    Center(child: Text('Friends')),
     NotificationScreen(),
     ProfileScreen(),
   ];
@@ -32,9 +40,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'facebook',
+          _titles[_selectedIndex],
           style: TextStyle(
-            color: AppColors.facebookBlue,
+            color: AppColors.primary,
             fontSize: 28.sp,
             fontWeight: FontWeight.bold,
           ),
@@ -42,8 +50,11 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: IndexedStack(index: _selectedIndex, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: AppColors.white,
         items: const <BottomNavigationBarItem>[
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
@@ -51,7 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         currentIndex: _selectedIndex,
-        selectedItemColor: AppColors.facebookBlue,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.grey,
+        showSelectedLabels: true,
+        showUnselectedLabels: true,
         onTap: _onItemTapped,
       ),
     );
