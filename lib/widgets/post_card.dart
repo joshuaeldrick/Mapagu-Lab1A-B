@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatefulWidget {
-  const NewsFeedCard({
+class PostCard extends StatefulWidget {
+  const PostCard({
     super.key,
     required this.authorName,
     required this.date,
@@ -30,10 +30,10 @@ class NewsFeedCard extends StatefulWidget {
   final VoidCallback onComment;
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   final _commentController = TextEditingController();
   final _commentFocusNode = FocusNode();
 
