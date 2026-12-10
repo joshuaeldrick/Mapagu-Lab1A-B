@@ -9,7 +9,9 @@ class Post {
     required this.likes,
     required this.comments,
     this.avatarAsset,
+    this.avatarUrl,
     this.imageAsset,
+    this.imageUrl,
     this.isLiked = false,
   });
 
@@ -20,7 +22,9 @@ class Post {
   int comments;
   bool isLiked;
   final String? avatarAsset;
+  final String? avatarUrl;
   final String? imageAsset;
+  final String? imageUrl;
 }
 
 class NewsFeedScreen extends StatefulWidget {
@@ -49,6 +53,17 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       comments: 42,
       avatarAsset: 'assets/images/avatar_classmate.png',
       imageAsset: 'assets/images/post_image.jpg',
+    ),
+    Post(
+      authorName: 'Joshua Mapagu',
+      date: 'Today',
+      text: 'A new day to learn something in Flutter.',
+      likes: 18,
+      comments: 4,
+      avatarUrl:
+          'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=160',
+      imageUrl:
+          'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900',
     ),
   ];
 
@@ -80,7 +95,9 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
           comments: post.comments,
           isLiked: post.isLiked,
           avatarAsset: post.avatarAsset,
+          avatarUrl: post.avatarUrl,
           imageAsset: post.imageAsset,
+          imageUrl: post.imageUrl,
           onLike: () => _toggleLike(index),
           onComment: () => _addComment(index),
         );

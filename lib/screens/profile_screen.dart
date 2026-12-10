@@ -53,7 +53,23 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const Center(child: Text('Photos')),
+                GridView.builder(
+                  padding: EdgeInsets.all(4.w),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 4,
+                    mainAxisSpacing: 4,
+                  ),
+                  itemCount: _profilePhotos.length,
+                  itemBuilder: (context, index) => Image.asset(
+                    _profilePhotos[index],
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: AppColors.lightGrey,
+                      child: const Icon(Icons.image, color: AppColors.grey),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -62,6 +78,12 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
+
+const _profilePhotos = [
+  'assets/images/avatar_me.png',
+  'assets/images/avatar_classmate.png',
+  'assets/images/post_image.jpg',
+];
 
 class _ProfileHeader extends StatelessWidget {
   @override
@@ -104,6 +126,7 @@ class _ProfileHeader extends StatelessWidget {
                   children: [
                     Text(
                       'Joshua Mapagu',
+                      key: const ValueKey('profile-name'),
                       style: TextStyle(
                         fontSize: 22.sp,
                         fontWeight: FontWeight.bold,

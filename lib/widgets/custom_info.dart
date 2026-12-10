@@ -9,11 +9,15 @@ class CustomInfo extends StatelessWidget {
     required this.name,
     required this.description,
     this.avatarAsset,
+    this.avatarUrl,
+    this.subtitle,
   });
 
   final String name;
   final String description;
   final String? avatarAsset;
+  final String? avatarUrl;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -25,27 +29,19 @@ class CustomInfo extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CircleAvatar(
-              radius: 24.r,
-              backgroundColor: AppColors.lightGrey,
-              backgroundImage: avatarAsset == null
-                  ? null
-                  : AssetImage(avatarAsset!),
-              child: avatarAsset == null
-                  ? const Icon(Icons.person, color: AppColors.grey)
-                  : null,
-            ),
+            _InfoAvatar(assetPath: avatarAsset, imageUrl: avatarUrl),
             SizedBox(width: 12.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CustomText(text: name, fontWeight: FontWeight.bold),
-                  CustomText(
-                    text: 'Posted: Post',
-                    color: AppColors.grey,
-                    fontSize: 13,
-                  ),
+                  if (subtitle != null && subtitle!.trim().isNotEmpty)
+                    CustomText(
+                      text: subtitle!,
+                      color: AppColors.grey,
+                      fontSize: 13,
+                    ),
                   SizedBox(height: 4.h),
                   CustomText(text: description),
                 ],
@@ -53,6 +49,50 @@ class CustomInfo extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _InfoAvatar extends StatelessWidget {
+  const _InfoAvatar({this.assetPath, this.imageUrl});
+
+  final String? assetPath;
+  final String? imageUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    final url = imageUrl?.trim() ?? '';
+    final asset = assetPath?.trim() ?? '';
+    if (url.isEmpty && asset.isEmpty) {
+      return CircleAvatar(
+        radius: 24.r,
+        backgroundColor: AppColors.lightGrey,
+        child: const Icon(Icons.person, color: AppColors.grey),
+      );
+    }
+
+    return CircleAvatar(
+      radius: 24.r,
+      backgroundColor: AppColors.lightGrey,
+      child: ClipOval(
+        child: url.isNotEmpty
+            ? Image.network(
+                url,
+                width: 48.r,
+                height: 48.r,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.person, color: AppColors.grey),
+              )
+            : Image.asset(
+                asset,
+                width: 48.r,
+                height: 48.r,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.person, color: AppColors.grey),
+              ),
       ),
     );
   }

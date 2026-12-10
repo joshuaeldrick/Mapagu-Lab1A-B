@@ -10,8 +10,16 @@ class NotificationScreen extends StatelessWidget {
       children: [
         const CustomInfo(
           name: 'Joshua Mapagu',
+          subtitle: 'Posted: Post',
           description: 'reacted to your post.',
           avatarAsset: 'assets/images/avatar_me.png',
+        ),
+        const CustomInfo(
+          name: 'Alex Morgan',
+          subtitle: 'Posted: Photo',
+          description: 'commented on your photo.',
+          avatarUrl:
+              'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=160',
         ),
       ],
     );

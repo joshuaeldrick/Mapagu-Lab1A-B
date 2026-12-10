@@ -15,7 +15,9 @@ class PostCard extends StatefulWidget {
     required this.onComment,
     this.isLiked = false,
     this.avatarAsset,
+    this.avatarUrl,
     this.imageAsset,
+    this.imageUrl,
   });
 
   final String authorName;
@@ -25,7 +27,9 @@ class PostCard extends StatefulWidget {
   final int comments;
   final bool isLiked;
   final String? avatarAsset;
+  final String? avatarUrl;
   final String? imageAsset;
+  final String? imageUrl;
   final VoidCallback onLike;
   final VoidCallback onComment;
 
@@ -56,31 +60,38 @@ class _PostCardState extends State<PostCard> {
           children: [
             Row(
               children: [
-                _Avatar(assetPath: widget.avatarAsset),
-                SizedBox(width: 10.w),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: widget.authorName,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    CustomText(
-                      text: widget.date,
-                      fontSize: 13,
-                      color: AppColors.grey,
-                    ),
-                  ],
+                _Avatar(
+                  assetPath: widget.avatarAsset,
+                  imageUrl: widget.avatarUrl,
                 ),
-                const Spacer(),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: widget.authorName,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      CustomText(
+                        text: widget.date,
+                        fontSize: 13,
+                        color: AppColors.grey,
+                      ),
+                    ],
+                  ),
+                ),
                 const Icon(Icons.more_horiz, color: AppColors.grey),
               ],
             ),
             SizedBox(height: 10.h),
             CustomText(text: widget.text),
             SizedBox(height: 10.h),
-            if (widget.imageAsset != null) ...[
-              _PostImage(assetPath: widget.imageAsset!),
+            if (widget.imageAsset != null || widget.imageUrl != null) ...[
+              _PostImage(
+                assetPath: widget.imageAsset,
+                imageUrl: widget.imageUrl,
+              ),
               SizedBox(height: 10.h),
             ],
             Row(
@@ -89,10 +100,14 @@ class _PostCardState extends State<PostCard> {
                 SizedBox(width: 4.w),
                 CustomText(text: '${widget.likes}'),
                 const Spacer(),
-                CustomText(
-                  text: '${widget.comments} Comments   5 Shares',
-                  fontSize: 13,
-                  color: AppColors.grey,
+                Flexible(
+                  child: Text(
+                    '${widget.comments} Comments   5 Shares',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.right,
+                    style: TextStyle(fontSize: 13.sp, color: AppColors.grey),
+                  ),
                 ),
               ],
             ),
@@ -160,13 +175,16 @@ class _PostCardState extends State<PostCard> {
 }
 
 class _Avatar extends StatelessWidget {
-  const _Avatar({this.assetPath});
+  const _Avatar({this.assetPath, this.imageUrl});
 
   final String? assetPath;
+  final String? imageUrl;
 
   @override
   Widget build(BuildContext context) {
-    if (assetPath == null) {
+    final url = imageUrl?.trim() ?? '';
+    final asset = assetPath?.trim() ?? '';
+    if (url.isEmpty && asset.isEmpty) {
       return CircleAvatar(
         radius: 20.r,
         backgroundColor: AppColors.lightGrey,
@@ -176,36 +194,72 @@ class _Avatar extends StatelessWidget {
     return CircleAvatar(
       radius: 20.r,
       backgroundColor: AppColors.lightGrey,
-      backgroundImage: AssetImage(assetPath!),
-      onBackgroundImageError: (error, stackTrace) {},
+      child: ClipOval(
+        child: url.isNotEmpty
+            ? Image.network(
+                url,
+                width: 40.r,
+                height: 40.r,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.person, color: AppColors.grey),
+              )
+            : Image.asset(
+                asset,
+                width: 40.r,
+                height: 40.r,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.person, color: AppColors.grey),
+              ),
+      ),
     );
   }
 }
 
 class _PostImage extends StatelessWidget {
-  const _PostImage({required this.assetPath});
+  const _PostImage({this.assetPath, this.imageUrl});
 
-  final String assetPath;
+  final String? assetPath;
+  final String? imageUrl;
 
   @override
   Widget build(BuildContext context) {
+    final url = imageUrl?.trim() ?? '';
+    final asset = assetPath?.trim() ?? '';
     return ClipRRect(
       borderRadius: BorderRadius.circular(8.r),
-      child: Image.asset(
-        assetPath,
-        width: double.infinity,
-        height: 200.h,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            width: double.infinity,
-            height: 200.h,
-            color: AppColors.lightGrey,
-            alignment: Alignment.center,
-            child: const CustomText(text: 'Post image', color: AppColors.grey),
-          );
-        },
-      ),
+      child: url.isNotEmpty
+          ? Image.network(
+              url,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+              errorBuilder: _imageFallback,
+            )
+          : asset.isNotEmpty
+          ? Image.asset(
+              asset,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+              errorBuilder: _imageFallback,
+            )
+          : _imageFallback(context, Object(), StackTrace.current),
+    );
+  }
+
+  Widget _imageFallback(
+    BuildContext context,
+    Object error,
+    StackTrace? stackTrace,
+  ) {
+    return Container(
+      width: double.infinity,
+      height: 200.h,
+      color: AppColors.lightGrey,
+      alignment: Alignment.center,
+      child: const CustomText(text: 'Post image', color: AppColors.grey),
     );
   }
 }
@@ -235,7 +289,15 @@ class _ActionButton extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: 20.r),
             SizedBox(width: 6.w),
-            CustomText(text: label, color: color, fontSize: 14),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: color, fontSize: 14.sp),
+              ),
+            ),
           ],
         ),
       ),

@@ -18,14 +18,20 @@ mapagu_mobprog/
 |   |-- screens/
 |   |   |-- home_screen.dart       (app bar + bottom navigation)
 |   |   |-- newsfeed_screen.dart   (Post model + list of posts)
+|   |   |-- notification_screen.dart
+|   |   |-- profile_screen.dart    (profile header + Posts/About/Photos tabs)
 |   |-- widgets/
 |   |   |-- custom_text.dart       (reusable text, DRY)
-|   |   |-- newsfeed_card.dart     (one post card)
+|   |   |-- post_card.dart         (reusable feed/profile post)
+|   |   |-- custom_info.dart       (notification/about card)
+|   |   |-- custom_button.dart
 |   |-- constants.dart             (colors)
 |   |-- main.dart                  (ScreenUtilInit 360x690, routes /home, /newsfeed)
 |-- pubspec.yaml                   (flutter_screenutil ^5.9.3, provider ^6.1.5)
 |-- README.md
 ```
+
+The working project folder has not been renamed.
 
 ## Run it
 
@@ -40,39 +46,33 @@ flutter run
 2. **Profile avatar** - `_Avatar` uses `CircleAvatar` with an `AssetImage`.
 3. **Widget-based Like / Comment / Share** - `_ActionButton` (InkWell + Icon + CustomText).
    Like toggles blue and the like count goes up/down.
+4. **Profile tab** - the bottom navigation opens a profile with a cover photo,
+   profile picture, Joshua Mapagu's name, follower/following totals, Follow and
+   Message buttons, and Posts, About, and Photos tabs.
+5. **Reusable profile post** - the Posts tab reuses `PostCard`, the renamed
+   newsfeed widget, rather than building a separate post layout.
+6. **About and Photos** - About contains a short student bio and Photos uses a
+   three-column `GridView` of the included images.
+7. **Flexible image sources** - newsfeed posts and notifications accept asset
+   paths or network URLs. Empty values and failed loads show a neutral avatar
+   or image placeholder rather than a broken image.
 
-## Lab Activity 1: discussion
+## Lab discussion
 
-**How do I integrate the Image to newsfeed_card.dart and make it dynamic
-whether it has an image or not?**
+**How did I integrate widgets into another screen?** The profile screen imports
+and reuses `PostCard`, `CustomInfo`, and `CustomButton`, just as the home screen
+composes the newsfeed and notification screens. Each screen supplies its data
+through widget constructor parameters, keeping the display reusable.
 
-1. The image is part of the data, not the card design. In
-   `newsfeed_screen.dart` the `Post` model has an optional field
-   `final String? imageAsset;`. The `?` means it can be `null`.
-   Post 1 (mine) sets `imageAsset: null`, and Post 2 sets
-   `imageAsset: 'assets/images/post_image.jpg'`.
-2. `NewsFeedScreen` passes `imageAsset` to `NewsFeedCard`, which also
-   declares it as `String?`, so the card accepts both cases.
-3. Inside the card's `Column`, the image is added with a collection `if`:
+**What challenges did I encounter, and how did I address them?** The profile
+needed its own navigation destination while retaining the existing feed and
+notifications. I added it as a third page in the existing `IndexedStack`.
+Making images optional also means handling empty paths and failed requests;
+the widgets select an asset or URL and show an icon/placeholder if neither can
+be loaded.
 
-   ```dart
-   if (imageAsset != null) ...[
-     _PostImage(assetPath: imageAsset!),
-     SizedBox(height: 10.h),
-   ],
-   ```
+## Lab 3 branches
 
-   When `imageAsset` is `null`, nothing is added to the list. The card
-   shrinks naturally with no empty gap. When it has a path, the
-   `_PostImage` widget is built.
-4. `_PostImage` wraps `Image.asset` in a `ClipRRect` (rounded corners) with
-   `width: double.infinity`, `height: 200.h`, and `fit: BoxFit.cover`.
-   `errorBuilder` shows a grey "Post image" box if the file is missing,
-   so the app never crashes.
-5. The image file is registered in `pubspec.yaml` under `assets:`
-   (`assets/images/`), so Flutter can find it.
-
-Because of this, one `NewsFeedCard` widget is reused for every post, with
-or without an image. That is the point of the file structuring: data
-(`Post`), screen (`NewsFeedScreen`), and widget (`NewsFeedCard`) each live
-in their own file.
+- `lab_act3A`: profile screen, profile navigation, and the renamed widgets.
+- `lab_act3B`: image-source handling, profile post/about/photos enhancements,
+  and this discussion.
