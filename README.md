@@ -13,14 +13,18 @@ mapagu_mobprog/
 |-- assets/
 |   |-- fonts/
 |   |-- icons/
-|   |-- images/        (post_image.jpg, avatar_me.png, avatar_classmate.png)
+|   |-- images/        (post images and profile avatars)
 |-- lib/
 |   |-- screens/
-|   |   |-- home_screen.dart       (app bar + bottom navigation)
+|   |   |-- home_screen.dart       (CampusConnect app bar + navigation)
 |   |   |-- newsfeed_screen.dart   (Post model + list of posts)
+|   |   |-- notification_screen.dart
+|   |   |-- profile_screen.dart    (profile header + Posts/About/Photos tabs)
 |   |-- widgets/
 |   |   |-- custom_text.dart       (reusable text, DRY)
-|   |   |-- newsfeed_card.dart     (one post card)
+|   |   |-- post_card.dart         (reusable post card)
+|   |   |-- custom_info.dart       (notification card)
+|   |   |-- custom_button.dart
 |   |-- constants.dart             (colors)
 |   |-- main.dart                  (ScreenUtilInit 360x690, routes /home, /newsfeed)
 |-- pubspec.yaml                   (flutter_screenutil ^5.9.3, provider ^6.1.5)
@@ -43,15 +47,15 @@ flutter run
 
 ## Lab Activity 1: discussion
 
-**How do I integrate the Image to newsfeed_card.dart and make it dynamic
+**How do I integrate the image into post_card.dart and make it dynamic
 whether it has an image or not?**
 
 1. The image is part of the data, not the card design. In
    `newsfeed_screen.dart` the `Post` model has an optional field
    `final String? imageAsset;`. The `?` means it can be `null`.
    Post 1 (mine) sets `imageAsset: null`, and Post 2 sets
-   `imageAsset: 'assets/images/post_image.jpg'`.
-2. `NewsFeedScreen` passes `imageAsset` to `NewsFeedCard`, which also
+   `imageAsset: 'assets/images/post_image1.jpg'`.
+2. `NewsFeedScreen` passes `imageAsset` to `PostCard`, which also
    declares it as `String?`, so the card accepts both cases.
 3. Inside the card's `Column`, the image is added with a collection `if`:
 
@@ -72,7 +76,7 @@ whether it has an image or not?**
 5. The image file is registered in `pubspec.yaml` under `assets:`
    (`assets/images/`), so Flutter can find it.
 
-Because of this, one `NewsFeedCard` widget is reused for every post, with
+Because of this, one `PostCard` widget is reused for every post, with
 or without an image. That is the point of the file structuring: data
-(`Post`), screen (`NewsFeedScreen`), and widget (`NewsFeedCard`) each live
+(`Post`), screen (`NewsFeedScreen`), and widget (`PostCard`) each live
 in their own file.

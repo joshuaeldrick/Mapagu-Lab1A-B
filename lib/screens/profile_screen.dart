@@ -16,9 +16,9 @@ class ProfileScreen extends StatelessWidget {
         children: [
           _ProfileHeader(),
           TabBar(
-            labelColor: AppColors.facebookBlue,
+            labelColor: AppColors.primary,
             unselectedLabelColor: AppColors.grey,
-            indicatorColor: AppColors.facebookBlue,
+            indicatorColor: AppColors.primary,
             tabs: const [
               Tab(text: 'Posts'),
               Tab(text: 'About'),
@@ -72,7 +72,7 @@ class _ProfileHeader extends StatelessWidget {
           height: 150.h,
           width: double.infinity,
           child: Image.asset(
-            'assets/images/post_image.jpg',
+            'assets/images/post_image1.jpg',
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) => Container(
               color: AppColors.lightGrey,
@@ -120,7 +120,7 @@ class _ProfileHeader extends StatelessWidget {
                         CustomButton(
                           label: 'Follow',
                           icon: Icons.person_add,
-                          backgroundColor: AppColors.facebookBlue,
+                          backgroundColor: AppColors.primary,
                           foregroundColor: AppColors.white,
                           onPressed: () {},
                         ),
